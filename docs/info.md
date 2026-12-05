@@ -17,4 +17,4 @@ edit numbers and done
 
 ## External hardware
 
-ALU chip
+ALU chippp
