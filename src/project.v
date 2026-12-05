@@ -5,7 +5,7 @@
 
 `default_nettype none
 
-module tt_um_example (
+module tt_um_benichip (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -20,8 +20,24 @@ module tt_um_example (
   assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
   assign uio_out = 0;
   assign uio_oe  = 0;
+  assign uo_out [7:4] =0;
+
+    wire [1:0] opcode;
+    assign opcode = ui_in[7:6];
+    wire [2:0] A;
+    assign A = ui_in[5:2];
+    wire [2:0] B;
+    assign B = ui_in[7:5];
+    reg [3:0] result;
+    assign uo_out[3:0] = result;
 
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, clk, rst_n, 1'b0};
-
+    wire _unused = &{ena, clk, rst_n, uio_in, 1'b0};
+    always @(*) begin
+        case (opcode)
+            2'b00 result = A+B;
+            2'b01 result = A-B;
+            2'b10 result = A|B;
+            2'b11 result = A&B;
+    end
 endmodule
